@@ -1,5 +1,6 @@
 package com.shreya.authapi.controller;
 
+import com.shreya.authapi.dto.LoginRequestDTO;
 import com.shreya.authapi.dto.RegisterRequestDTO;
 import com.shreya.authapi.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,5 +18,10 @@ public class AuthController {
     @PostMapping("/register")
     public String registerUser(@RequestBody RegisterRequestDTO registerRequestDTO){
         return authService.registerUser(registerRequestDTO);
+    }
+
+    @PostMapping("/login")
+    public String loginUser(@RequestBody LoginRequestDTO loginRequestDTO){
+        return authService.loginUser(loginRequestDTO);
     }
 }

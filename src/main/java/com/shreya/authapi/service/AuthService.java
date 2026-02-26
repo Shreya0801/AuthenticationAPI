@@ -1,11 +1,14 @@
 package com.shreya.authapi.service;
 
+import com.shreya.authapi.dto.LoginRequestDTO;
 import com.shreya.authapi.dto.RegisterRequestDTO;
 import com.shreya.authapi.entity.User;
 import com.shreya.authapi.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 public class AuthService {
@@ -32,5 +35,13 @@ public class AuthService {
         return "User registered successfully.";
     }
 
+    public String loginUser(LoginRequestDTO loginRequestDTO){
+        User user = userRepository.findByEmail(loginRequestDTO.getEmail()).orElseThrow(()->new RuntimeException("User not found. Register first"));
+
+        if (!passwordEncoder.matches(loginRequestDTO.getPassword(),user.getPassword())){
+            throw new RuntimeException("Invalid Password");
+        }
+        return "User logged in successfully.";
+    }
 
 }
