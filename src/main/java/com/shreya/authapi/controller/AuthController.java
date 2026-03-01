@@ -24,4 +24,6 @@ public class AuthController {
     public String loginUser(@RequestBody LoginRequestDTO loginRequestDTO){
         return authService.loginUser(loginRequestDTO);
     }
+
+
 }
